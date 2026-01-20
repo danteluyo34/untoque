@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>UN TOQUE – El pulso del planeta</title>
+<meta name="description" content="El mundo. Un botón. Un día. Únete al pulso del planeta con UN TOQUE." />
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+
+section {
+  padding: 80px 20px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-weight: 300;
+  margin-bottom: 40px;
+  color: #ccc;
+}
+
+.button {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  margin: 40px auto;
+  cursor: pointer;
+}
+
+.earth {
+  background: none;
+  box-shadow: 0 0 45px rgba(0, 180, 255, 0.35);
+  animation: pulsoTierra 3s infinite ease-in-out;
+}
+
+.earth svg {
+  width: 180px;
+  height: 180px;
+}
+
+@keyframes pulsoTierra {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 30px;
+  background: #fff;
+  color: #000;
+  font-size: 1.2rem;
+  text-decoration: none;
+  border-radius: 40px;
+  font-weight: bold;
+}
+
+.phrase {
+  font-size: 1.5rem;
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.6;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.step {
+  background: #111;
+  padding: 30px;
+  border-radius: 20px;
+}
+
+footer {
+  padding: 40px 20px;
+  font-size: 0.9rem;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <h1>UN TOQUE</h1>
+  <h2>El pulso del planeta</h2>
+
+  <!-- PLANETA -->
+  <div class="button earth" onclick="playPulse()" aria-label="Pulso del planeta">
+    <svg viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="g">
+          <stop offset="0%" stop-color="#1ec8ff"/>
+          <stop offset="100%" stop-color="#003a66"/>
+        </radialGradient>
+      </defs>
+
+      <circle cx="100" cy="100" r="90" fill="url(#g)" />
+      <path d="M60 70 Q90 50 120 65 T150 90 Q130 110 100 105 T60 70Z"
+            fill="rgba(0,255,180,0.35)" />
+      <path d="M70 120 Q95 140 125 130 T140 110 Q110 100 85 105 T70 120Z"
+            fill="rgba(0,255,180,0.25)" />
+    </svg>
+  </div>
+
+  <p style="color:#888; font-size:0.9rem;">Toca el planeta</p>
+
+  <h3 id="countdown" style="margin-top:40px; font-weight:300; color:#aaa;"></h3>
+
+  <p id="contador" style="margin-top:20px; color:#aaa; font-size:1.2rem;">
+    🫀 Pulso global: —
+  </p>
+
+  <p class="phrase">
+    Hoy, millones de personas tocarán este planeta.<br />
+    No para ganar.<br />
+    No para competir.<br />
+    Solo para decir: <strong>"Estoy aquí"</strong>.
+  </p>
+
+  <!-- QR (oculto al inicio) -->
+  <img
+    src="yape.jpeg"
+    alt="QR Yape Donaciones"
+    id="qr"
+    style="max-width:260px; border-radius:20px; margin:30px auto; display:none;"
+  />
+<img src="pay.jpeg" alt="PAYPAL Donaciones" id="qr" style="max-width:260px; border-radius:20px; margin:30px auto; display:block;" />
+
+  <p style="color:#aaa; font-size:0.9rem;">
+    Donación voluntaria · Sin recompensas · Gratitud real
+  </p>
+
+  <a class="cta" href="#descargar">Descargar el juego</a>
+</section>
+
+<section>
+  <p class="phrase">
+    UN TOQUE no es un juego tradicional.<br />
+    Es un ritual diario compartido por la humanidad.
+  </p>
+</section>
+
+<section>
+  <div class="steps">
+    <div class="step">
+      <h3>🌍 Un planeta</h3>
+      <p>Personas de todos los países participan.</p>
+    </div>
+    <div class="step">
+      <h3>👆 Un toque</h3>
+      <p>Solo uno al día. Todos valen lo mismo.</p>
+    </div>
+    <div class="step">
+      <h3>🫀 Un pulso</h3>
+      <p>Un número que recuerda que no estás solo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="descargar">
+  <h2>Únete hoy</h2>
+  <p class="phrase">
+    No necesitas cuenta.<br />
+    No se guarda tu nombre.<br />
+    No se rastrea quién eres.
+  </p>
+  <a class="cta" href="#">Disponible en Google Play</a>
+</section>
+
+<footer>
+  © 2026 UN TOQUE · El mundo. Un planeta. Un día.
+</footer>
+
+<!-- CUENTA REGRESIVA -->
+<script>
+const countdown = document.getElementById("countdown");
+const endDate = new Date();
+endDate.setDate(endDate.getDate() + 30);
+
+function updateCountdown() {
+  const now = Date.now();
+  const d = endDate - now;
+  if (d <= 0) {
+    countdown.innerHTML = "El pulso comienza hoy.";
+    return;
+  }
+  const days = Math.floor(d / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((d / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((d / (1000 * 60)) % 60);
+  countdown.innerHTML = `Faltan <strong>${days}</strong> días <strong>${hours}</strong> horas <strong>${mins}</strong> minutos`;
+}
+updateCountdown();
+setInterval(updateCountdown, 60000);
+</script>
+
+<!-- SONIDO -->
+<script>
+const pulseSound = new Audio(
+"data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA="
+);
+pulseSound.volume = 0.25;
+</script>
+
+<!-- LOGICA DEL RITUAL (SIN FIREBASE) -->
+<script>
+let pulsoLocal = 0;
+const contador = document.getElementById("contador");
+
+function playPulse() {
+  pulsoLocal++;
+  contador.innerText = `🫀 Pulso global: ${pulsoLocal.toLocaleString()}`;
+
+  pulseSound.currentTime = 0;
+  pulseSound.play();
+
+  const qr = document.getElementById("qr");
+  qr.style.display = "block";
+
+  if (!document.getElementById("gracias")) {
+    const g = document.createElement("p");
+    g.id = "gracias";
+    g.innerText = "Gracias. Tu presencia sostiene este pulso.";
+    g.style.color = "#777";
+    g.style.marginTop = "30px";
+    document.querySelector(".hero").appendChild(g);
+  }
+}
+</script>
+
+</body>
+</html>
